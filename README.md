@@ -4,14 +4,27 @@ This is a minimal implementation of the RAG model for question answering.
 
 ## Requirements
 
-- Python 3.12
+- Python 3.12 or later
 
-### Set up the Python environment
+#### Set up Python using venv
+
+1) Install the venv package using the following command:
+```bash
+$ sudo apt install python3.12-venv
+```
+2) Create a new environment using the following command:
+```bash
+$ python3 -m venv .venv
+```
+3) Activate the environment:
+```bash
+$ source .venv/bin/activate
+```
+
+### (Optional) Setup you command line interface for better readability
 
 ```bash
-sudo apt install python3.12-venv
-python3 -m venv .venv
-source .venv/bin/activate
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ```
 
 ## Installation
@@ -19,13 +32,13 @@ source .venv/bin/activate
 ### Install the required packages
 
 ```bash
-pip install -r requirements.txt
+$ pip install -r requirements.txt
 ```
 
 ### Setup the environment variables
 
 ```bash
-cp .env.example .env
+$ cp .env.example .env
 ```
 
-Set your environment variables in the `.env` file, like `OPENAI_API_KEY`.
+Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
