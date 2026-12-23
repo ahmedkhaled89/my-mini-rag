@@ -4,6 +4,7 @@ import re
 from fastapi import UploadFile
 
 from .BaseController import BaseController
+from .ProjectController import ProjectController
 from models import ResponseSignal
 
 class DataController(BaseController):
@@ -19,6 +20,21 @@ class DataController(BaseController):
             return False, ResponseSignal.FILE_SIZE_EXCEEDED.value
         
         return True, ResponseSignal.FILE_VALIDATION_SUCCESS.value
+
+    def generate_new_file_name(self, orig_file_name: str, project_id: str):
+        random_key = self.generate_random_string()
+        project_dir = ProjectController().get_project_path(project_id=project_id)
+
+        clean_file_name = self.get_clean_file_name(orig_file_name=orig_file_name)
+
+        new_file_path = os.path.join(project_dir, random_key + "_" + clean_file_name)
+
+        while os.path.exists(new_file_path):
+            random_key = self.generate_random_string()
+            new_file_path = os.path.join(project_dir, random_key + "_" + clean_file_name)
+
+        return new_file_path
+
     def get_clean_file_name(self, orig_file_name: str):
 
         # remove any special characters, except underscore and .
