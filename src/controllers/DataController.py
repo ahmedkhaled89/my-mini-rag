@@ -21,7 +21,7 @@ class DataController(BaseController):
         
         return True, ResponseSignal.FILE_VALIDATION_SUCCESS.value
 
-    def generate_new_file_name(self, orig_file_name: str, project_id: str):
+    def generate_unique_filepath(self, orig_file_name: str, project_id: str):
         random_key = self.generate_random_string()
         project_dir = ProjectController().get_project_path(project_id=project_id)
 
