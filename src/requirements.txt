@@ -4,3 +4,6 @@ python-multipart==0.0.34
 python-dotenv==1.2.4
 pydantic-settings==2.16.4
 aiofiles==25.1.0
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+pymupdf==2.3
