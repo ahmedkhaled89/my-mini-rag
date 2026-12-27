@@ -44,6 +44,13 @@ $ cp .env.example .env
 
 Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
 
+## Run Docker Compose Services
+
+```bash
+$ cd ../docker
+$ docker compose up -d
+```
+
 ## Run the FastAPI server
 
 ```bash
