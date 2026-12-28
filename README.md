@@ -48,11 +48,17 @@ Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
 
 ```bash
 $ cd ../docker
+$ cp .env.example .env
+```
+- update .env with credentials
+
+```bash
 $ docker compose up -d
 ```
 
 ## Run the FastAPI server
 
 ```bash
+$ cd ../src
 $ uvicorn main:app --reload --host 0.0.0.0 --port 5000
 ```
