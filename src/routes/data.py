@@ -1,15 +1,16 @@
+import os
 from fastapi import APIRouter, Depends, UploadFile, status, Request
 from fastapi.responses import JSONResponse
 from helpers.config import get_settings, Settings
 from controllers import DataController, ProcessController
 import aiofiles
-from models import ResponseSignal
+from models import ResponseSignal, AssetTypeEnum
 import logging
 from .schemes.data import ProcessRequest
 from models.ProjectModel import ProjectModel
 from models.ChunkModel import ChunkModel
-from models.db_schemas import DataChunk
-
+from models.AssetModel import AssetModel
+from models.db_schemas import DataChunk, Asset
 logger = logging.getLogger("uvicorn.error")
 
 data_router = APIRouter(prefix="/api/v1/data", tags=["api_v1", "data"])
@@ -45,9 +46,17 @@ async def upload_data(
                 "signal": ResponseSignal.FILE_UPLOAD_FAILED.value
             }
         )
+    asset_model = await AssetModel.create_instance(db_client=request.app.db_client)
+    asset_resource = Asset(
+        asset_project_id=project.id,
+        asset_type=AssetTypeEnum.File.value,
+        asset_name=file_id,
+        asset_size=os.path.getsize(file_path),
+    )
+    asset_record = await asset_model.create_asset(asset=asset_resource)
 
     return JSONResponse(
-        content={"signal": ResponseSignal.FILE_UPLOAD_SUCCESS.value, "file_id": file_id},
+        content={"signal": ResponseSignal.FILE_UPLOAD_SUCCESS.value, "file_id": str(asset_record.id)},
     )
 
 
